@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── design tokens · monochrome luxury ─────────────── */
+:root {
+  --paper: 255 255 255;        /* #ffffff */
+  --paper-2: 250 250 250;      /* #fafafa */
+  --paper-3: 244 244 244;      /* #f4f4f4 — terminal */
+
+  --ink: 10 10 10;             /* #0a0a0a — almost-black */
+  --ink-muted: 82 82 82;       /* #525252 */
+  --ink-faint: 163 163 163;    /* #a3a3a3 */
+
+  --accent: 10 10 10;
+  --accent-soft: 64 64 64;
+
+  --line: 230 230 230;         /* #e6e6e6 */
+  --line-strong: 212 212 212;
+}
+
+.dark {
+  --paper: 10 10 10;
+  --paper-2: 17 17 17;
+  --paper-3: 24 24 24;
+
+  --ink: 240 240 240;
+  --ink-muted: 161 161 161;
+  --ink-faint: 102 102 102;
+
+  --accent: 240 240 240;
+  --accent-soft: 200 200 200;
+
+  --line: 38 38 38;
+  --line-strong: 64 64 64;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-feature-settings: "ss01", "cv01", "cv02";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(var(--ink));
+  color: rgb(var(--paper));
+}
+
+:focus-visible {
+  outline: 1.5px solid rgb(var(--ink));
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--line-strong)) transparent;
+}
+
+/* terminal cursor */
+.cursor-blink {
+  display: inline-block;
+  width: 0.5em;
+  height: 1.05em;
+  background: rgb(var(--ink));
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to { visibility: hidden; }
+}
+
+.font-display {
+  font-synthesis-weight: none;
+}
